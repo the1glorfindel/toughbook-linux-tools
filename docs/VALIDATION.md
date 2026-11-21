@@ -2,6 +2,30 @@
 
 ## Current status and next Fedora pass (2026-11-20)
 
+### Fedora 44 KDE Wayland check on the reference CF-19 (2026-11-20)
+
+On kernel `7.2.15-200.fc44.x86_64`, source revision `c684cd1`, the offscreen
+suite passed 200 tests. CLI help, Fedora KDE setup dry-run, and the portable C
+button decoder passed. The native Qt Wayland smoke check passed on the internal
+1024×768 display at scale 1, including fullscreen geometry, nine synthetic
+touches, preview acceptance, all GUI pages, and clean shutdown.
+
+Live read-only status detected the Wacom `056a:0093` finger interface, the
+ALC269VC audio card, the direct button device, and a reachable button helper.
+The DKMS module is installed for the running kernel and `panasonic_hbtn` is
+loaded. The per-user app copy was older than this checkout; running
+`python3 toughbook-tools.py --install` updated it, and the restarted helper
+reported direct backend with no error. The full setup command stopped because
+`sudo` needed a terminal/password; `xinput` and `xorg-x11-drv-libinput` were
+not installed at this check. EFI variables were unavailable to `mokutil`, so
+Secure Boot state was not established.
+
+No system finger-calibration rule or app audio-repair installation was present.
+This pass did not measure physical finger accuracy, listen to speakers, press
+the front buttons, change calibration/audio settings, log out, suspend, or
+reboot. Those acceptance items remain open; the synthetic GUI test and device
+status do not establish their physical results.
+
 The current source revision includes the system-wide finger calibration default,
 KDE Plasma compatibility fixes, GUI operation and feedback improvements, and a
 restricted pen control. The original Fedora KDE hardware checks below predate
