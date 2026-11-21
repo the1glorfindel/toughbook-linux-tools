@@ -77,7 +77,12 @@ def gnome_layout(current):
 def layout(backend):
     if backend == 'kde':
         require('kscreen-doctor')
-        return kde_layout(json.loads(run('kscreen-doctor', '-j').stdout))
+        data = json.loads(run('kscreen-doctor', '-j').stdout)
+        if not data['outputs'] and os.environ.get('XDG_SESSION_TYPE') == 'wayland':
+            # Plasma can return no outputs when queried through XWayland.
+            env = {**os.environ, 'QT_QPA_PLATFORM': 'wayland'}
+            data = json.loads(run('kscreen-doctor', '-j', env=env).stdout)
+        return kde_layout(data)
     if backend in ('libinput', 'x11'):
         argv = runtime.command('display_info.py') if runtime.frozen() else [qt_interpreter(), Path(__file__).with_name('display_info.py')]
         return generic_layout(json.loads(run(*argv).stdout))
