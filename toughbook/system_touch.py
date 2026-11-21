@@ -224,7 +224,8 @@ def measure(device, backend, size):
             data['fit_error_pixels'] = error
             result['data'] = data
             dialog.show_preview(); dialog.keep.setText('Save system candidate')
-            dialog.message = 'Measurement complete. Save, install the candidate, then reboot to verify.'
+            dialog.message = (f'Maximum fit error: {error:.1f} px. '
+                              'Save and apply the candidate, then reboot to verify.')
             dialog.update()
         except Exception as exc:
             result['error'] = exc; dialog.finish(); app.quit()
