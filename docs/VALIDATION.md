@@ -9,6 +9,8 @@ suite passed 200 tests. CLI help, Fedora KDE setup dry-run, and the portable C
 button decoder passed. The native Qt Wayland smoke check passed on the internal
 1024×768 display at scale 1, including fullscreen geometry, nine synthetic
 touches, preview acceptance, all GUI pages, and clean shutdown.
+The generated source archive passed SHA-256 verification and all 200 tests
+also passed from the extracted archive on Fedora.
 
 Live read-only status detected the Wacom `056a:0093` finger interface, the
 ALC269VC audio card, the direct button device, and a reachable button helper.
