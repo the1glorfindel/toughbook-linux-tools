@@ -6,8 +6,10 @@
 
 The system calibration candidate was applied on Fedora 44 KDE Wayland and
 verified after reboot. The tester reported a maximum touch error of 19 px,
-within the 20 px limit, and the saved candidate is marked accepted. Restore
-and verification of the previous mapping after reboot are still pending.
+within the 20 px limit, and the saved candidate was marked accepted. Restore
+succeeded. After reboot, live status confirmed the system rule and its libinput
+matrix were absent. The tester reported uncalibrated touch at the login screen
+and usable touch after signing in.
 
 ### Fedora 44 KDE Wayland check on the reference CF-19 (2026-11-20)
 
