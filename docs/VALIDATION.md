@@ -1,6 +1,13 @@
 # Validation and release status
 
-## Current status and next Fedora pass (2026-11-20)
+## Current status and next Fedora pass
+
+### Fedora calibration verification (2026-11-26)
+
+The system calibration candidate was applied on Fedora 44 KDE Wayland and
+verified after reboot. The tester reported a maximum touch error of 19 px,
+within the 20 px limit, and the saved candidate is marked accepted. Restore
+and verification of the previous mapping after reboot are still pending.
 
 ### Fedora 44 KDE Wayland check on the reference CF-19 (2026-11-20)
 
