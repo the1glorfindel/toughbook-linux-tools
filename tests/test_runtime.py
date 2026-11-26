@@ -126,6 +126,10 @@ class KScreenPlatformTests(__import__('unittest').TestCase):
             self.assertNotIn('QT_QPA_PLATFORM', environment)
             native = {**environment, 'QT_QPA_PLATFORM': 'wayland'}
             self.assertEqual(runtime.program_invocation(['kscreen-doctor', '-j'], native)[1], native)
+            plasma6 = {**environment, 'KDE_SESSION_VERSION': '6'}
+            for args in (['-j'], ['output.LVDS-1.rotation.right']):
+                _, launch_env = runtime.program_invocation(['kscreen-doctor', *args], plasma6)
+                self.assertEqual(launch_env['QT_QPA_PLATFORM'], 'wayland')
             self.assertEqual(runtime.program_invocation(['other-tool'],environment)[1],environment)
             no_x={'XDG_SESSION_TYPE':'wayland','QT_QPA_PLATFORM':'wayland'}
             self.assertEqual(runtime.program_invocation(['kscreen-doctor','-j'],no_x)[1],no_x)
