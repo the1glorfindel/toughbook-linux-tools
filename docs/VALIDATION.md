@@ -15,8 +15,10 @@ and usable touch after signing in.
 
 On Fedora 44 KDE Wayland, the tester heard both playback rounds during the
 ALC269VC repair and reported app success. Live status confirmed the repair
-and its baseline backup. Playback after login and suspend, headphone behavior,
-and restore are still pending.
+and its baseline backup. The tester confirmed playback after signing out and
+back in, playback after suspend and resume, and headphone switching. The app
+reported a successful restore, and live status confirmed the repair record was
+cleared.
 
 ### Fedora 44 KDE Wayland check on the reference CF-19 (2026-11-20)
 
