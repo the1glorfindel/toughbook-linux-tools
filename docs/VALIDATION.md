@@ -50,18 +50,11 @@ not installed at this check. EFI variables were unavailable to `mokutil`, so
 Secure Boot state was not established.
 
 No system finger-calibration rule or app audio-repair installation was present.
-This pass did not measure physical finger accuracy, listen to speakers, press
-the front buttons, change calibration/audio settings, log out, suspend, or
-reboot. Those acceptance items remain open; the synthetic GUI test and device
-status do not establish their physical results.
-
-The current source revision includes the system-wide finger calibration default,
-KDE Plasma compatibility fixes, GUI operation and feedback improvements, and a
-restricted pen control. The original Fedora KDE hardware checks below predate
-these changes. Follow the [Fedora retest checklist](fedora.md) before claiming
-current-source Fedora acceptance. App-managed calibration apply/reboot/verify/
-restore, fresh setup, audio restore, and login/suspend persistence remain open
-for that pass. Existing portable 0.2.0 artifacts also predate these changes.
+The November 20 pass covered automated checks, native GUI smoke testing, and
+device detection. The November 26 results above cover the later hands-on tests.
+Clean Fedora setup, front-button persistence after sign-in and suspend, and touch
+accuracy at login with the system rule active still need confirmation. The older
+portable 0.2.0 artifacts predate these results and the current fixes.
 
 The Ubuntu Plasma 5.27 pen click selector failed physical testing: the pointer
 button mapping clicked at the desktop cursor rather than the pen position; the

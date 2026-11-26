@@ -30,10 +30,11 @@ its launcher is `./toughbook-tools` with the same application options.
 - [Tablet-button driver](driver-installation.md): missing ACPI binding, exact
   Mk6 firmware mapping, Debian/Fedora/Arch DKMS setup, Secure Boot, and driver recovery.
 
-The Ubuntu source app has specific GNOME and Plasma physical checks; the
-current source still needs integrated calibration and clean-setup acceptance.
-Earlier Fedora KDE evidence does not cover the later calibration and GUI changes.
-See the validation record below for the exact scope.
+Fedora 44 KDE Wayland has physical results for system calibration and restore,
+audio repair and restore, and all four front-button actions. Clean setup, button
+persistence, and touch accuracy at login with system calibration active remain
+open. Ubuntu has separate GNOME and Plasma results and still needs integrated
+calibration and clean setup checks.
 
 ## Project notes
 

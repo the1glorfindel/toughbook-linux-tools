@@ -63,8 +63,11 @@ Plain commands are parsed into argument vectors. Pipes and redirection require
 the explicit **Shell command** type. Existing custom assignments are retained
 when changing delivery backend or removing/reinstalling application integration.
 
-**Identify physical buttons** pauses actions and starts a monitor on the dedicated
-device. Stop identification to resume; the pause also expires after 60 seconds.
+On the **Front buttons** cards, each button shows its assignment and test status.
+Select **Identify physical buttons**, then press and release each button. Its
+card shows the press and confirms when the release is detected. Assigned actions
+are paused during the test. Select **Finish button test**, or wait for the test
+to end automatically, then press the buttons again to check their actions.
 Independent monitoring is available with `python3 toughbook-buttons.py --monitor`.
 Driver scan codes and paired press/release events are described in the driver guide.
 

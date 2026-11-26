@@ -162,14 +162,17 @@ libinput driver. Login, lock, suspend and rotation checks passed without the loc
 guard; physical finger error was at most 9.63 pixels. Pen/eraser behavior was
 confirmed unchanged. See [validation results](VALIDATION.md).
 
-The app now offers an integrated workflow below. The standalone pilot results
-validate the configuration approach; physical acceptance of the new app workflow
-on Ubuntu and Fedora remains pending.
+Fedora 44 KDE Wayland passed the integrated desktop verification at 19 px
+maximum error and returned to the previous configuration after restore and
+reboot. Checking login-screen accuracy with the rule active remains open.
+The integrated workflow still needs physical acceptance on Ubuntu.
 
 ## System-wide login and desktop calibration
 
 Use **Calibrate finger touch** on the Finger touch page. It measures a
-candidate without changing live input. Save it, select the new backup, choose
+candidate without changing live input. The preview shows maximum fit error in
+pixels. The post-reboot verification measures actual touch error. Save the
+candidate, select the new backup, choose
 **Apply candidate**, and authorize installation. Reboot, select the same backup,
 and use **Verify after reboot**. Also check touch at the actual login screen.
 Verification requires a new boot, the expected rule and live driver calibration,

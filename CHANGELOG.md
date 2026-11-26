@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — Fedora hardware retest and front-button workflow
+
+- Show press and release feedback next to each front-button assignment.
+- Use native KScreen commands on Plasma 6 for display detection and rotation.
+- Port the tablet-button driver to the ACPI platform bus and build it against
+  Fedora kernels 7.2.15 and 7.3.5.
+- Show maximum fit error in the system calibration preview.
+- Record Fedora calibration and audio restore results and front-button tests.
+
 ## Unreleased — Fedora retest preparation and current pen status
 
 - Add a Fedora KDE retest checklist for current-source setup, system

@@ -129,6 +129,10 @@ and [Red Hat kernel signing](https://docs.redhat.com/en/documentation/red_hat_en
   driver linked under `/sys/bus/acpi/devices/MAT001F:*/driver`. Do not delete or
   unbind another driver's files blindly. Remove a previous copy only with its
   own uninstall procedure after confirming ownership.
+- **Buttons stop after a kernel update:** check `uname -r` and `dkms status`.
+  The driver must be installed for the running kernel. On Fedora kernel 7.3.5,
+  use the current platform-driver source. Older copies that use the removed
+  ACPI driver API cannot build on this kernel.
 - **DKMS build fails:** inspect `dkms status` and
   `/var/lib/dkms/panasonic-hbtn/0.1.0/build/make.log`. Confirm the current
   kernel headers are installed and retry after resolving the reported compiler

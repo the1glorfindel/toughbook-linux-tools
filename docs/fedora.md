@@ -1,12 +1,14 @@
 # Fedora KDE retest of the current source
 
-This is an acceptance checklist for a traditional, writable Fedora installation
-on the reference CF-19 Mk6. Earlier Fedora 44 KDE Wayland testing established
-the original hardware workarounds, but it predates the current system-wide
-calibration workflow, button helper, GUI safety changes and pen rollback. Record
-the actual Fedora, Plasma, kernel and package versions used; this document does
-not claim the current build passed on Fedora. Silverblue/Kinoite need a separate
-installation path.
+This checklist covers a traditional, writable Fedora installation on the
+reference CF-19 Mk6. Fedora 44 KDE Wayland passed the source GUI smoke test,
+post-reboot touch verification (19 px maximum error), calibration restore,
+audio repair and restore, and all four front-button actions. Clean setup,
+button behavior after a new login and suspend, and touch accuracy at login
+with the system rule active still need confirmation. See the
+[validation record](VALIDATION.md) for details. Record the actual Fedora,
+Plasma, kernel and package versions used. Silverblue and Kinoite need a
+separate installation path.
 
 ## Prepare and capture a baseline
 

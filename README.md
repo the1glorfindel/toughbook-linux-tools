@@ -24,6 +24,15 @@ calibration; GNOME/X11 pen mapping is not implemented. See
 
 ## Current release and testing status
 
+**Fedora 44 KDE Wayland:** On the reference CF-19 Mk6, the source app passed
+system calibration verification after reboot (19 pixels maximum error against
+a 20-pixel limit) and restored the previous configuration. Speaker repair,
+headphone switching, playback after sign-in and suspend, and audio restore
+passed. All four front buttons were identified and their assigned actions
+worked, including rotation on Plasma 6. Clean Fedora setup, button checks after
+sign-in and suspend, and touch accuracy at login with the system rule active
+still need confirmation before marking Fedora release ready.
+
 **Ubuntu preview status:** the source app is ready for a preview release on the
 tested CF-19 Mk6 with Ubuntu 24.04.4 GNOME X11 or native Wayland. Stable-release
 acceptance is incomplete. On the reference CF-19, Ubuntu 24.04.4 GNOME 46 X11 checks confirm
@@ -43,10 +52,9 @@ lock-screen accuracy, suspend/resume, all four rotations and pen tracking
 checks on this device. This pen has no physical eraser. Its nine-target maximum error was 9.63 pixels. The app now provides a
 **Calibrate finger touch** workflow for system-wide libinput calibration
 on Ubuntu and Fedora, with installation, reboot verification and restore.
-The integrated workflow still needs physical acceptance on both distributions;
-the device pilot validated the underlying configuration.
-Stable-release gates include end-to-end app-managed calibration installation
-and restore, clean Ubuntu and Fedora setup, and a rebuilt/revalidated portable executable.
+The integrated workflow still needs physical acceptance on Ubuntu, along with
+clean Ubuntu setup. A portable release also requires a rebuild and validation
+of the resulting executable.
 This preview status does not announce a published release or broaden hardware
 support. See [validation and release status](docs/VALIDATION.md) for details.
 
@@ -129,11 +137,9 @@ scale. Audio repair requires a working PipeWire/Pulse compatibility server and
 WirePlumber session; unplug wired headphones before testing. Expand
 **Troubleshooting output** to inspect operation results.
 
-Earlier Fedora KDE and current Ubuntu desktop sessions on the reference CF-19
-have physical validation evidence. See [validation results](docs/VALIDATION.md)
-for measured touch accuracy, tested workflows and remaining checks. The current
-source changes need a fresh [Fedora validation pass](docs/fedora.md); clean
-distribution setup and Debian/Arch hardware acceptance remain pending.
+See the [validation results](docs/VALIDATION.md) for measured touch accuracy
+and tested workflows, and the [Fedora checklist](docs/fedora.md) for remaining
+Fedora checks. Debian and Arch hardware acceptance remains pending.
 Distribution coverage does not broaden the hardware scope in the table above.
 
 ## Independent scripts
