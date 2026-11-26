@@ -11,6 +11,13 @@ succeeded. After reboot, live status confirmed the system rule and its libinput
 matrix were absent. The tester reported uncalibrated touch at the login screen
 and usable touch after signing in.
 
+### Fedora speaker repair (2026-11-26)
+
+On Fedora 44 KDE Wayland, the tester heard both playback rounds during the
+ALC269VC repair and reported app success. Live status confirmed the repair
+and its baseline backup. Playback after login and suspend, headphone behavior,
+and restore are still pending.
+
 ### Fedora 44 KDE Wayland check on the reference CF-19 (2026-11-20)
 
 On kernel `7.2.15-200.fc44.x86_64`, source revision `c684cd1`, the offscreen
