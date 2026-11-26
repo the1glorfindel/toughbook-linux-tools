@@ -15,6 +15,7 @@
 #include <linux/input.h>
 #include <linux/module.h>
 #include <linux/pm.h>
+#include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/string.h>
 
@@ -40,9 +41,10 @@ struct hbtn_data {
 	struct input_dev *input;
 };
 
-static void hbtn_notify(struct acpi_device *adev, u32 event)
+static void hbtn_notify(acpi_handle handle, u32 event, void *context)
 {
-	struct hbtn_data *data = acpi_driver_data(adev);
+	struct hbtn_data *data = context;
+	struct device *dev = data->input->dev.parent;
 	unsigned long long result;
 	u8 scan;
 	unsigned int i;
@@ -50,19 +52,19 @@ static void hbtn_notify(struct acpi_device *adev, u32 event)
 	acpi_status status;
 
 	if (event != HBTN_NOTIFY) {
-		dev_warn_ratelimited(&adev->dev, "unknown ACPI notify %#x\n", event);
+		dev_warn_ratelimited(dev, "unknown ACPI notify %#x\n", event);
 		return;
 	}
 
-	status = acpi_evaluate_integer(adev->handle, HBTN_HINF, NULL, &result);
+	status = acpi_evaluate_integer(handle, HBTN_HINF, NULL, &result);
 	if (ACPI_FAILURE(status)) {
-		dev_err(&adev->dev, "failed to evaluate HINF\n");
+		dev_err(dev, "failed to evaluate HINF\n");
 		return;
 	}
 
 	/* Mk6 retains the upstream transition bit; bit 0 is release. */
 	if (hbtn_decode(result, &scan, &pressed)) {
-		dev_warn_ratelimited(&adev->dev, "invalid HINF result %#llx\n", result);
+		dev_warn_ratelimited(dev, "invalid HINF result %#llx\n", result);
 		return;
 	}
 	for (i = 0; i < ARRAY_SIZE(hbtn_keymap); i++) {
@@ -75,12 +77,13 @@ static void hbtn_notify(struct acpi_device *adev, u32 event)
 		}
 	}
 
-	dev_warn_ratelimited(&adev->dev, "unknown HINF scan code %#x (result %#llx)\n",
+	dev_warn_ratelimited(dev, "unknown HINF scan code %#x (result %#llx)\n",
 		scan, result);
 }
 
-static int hbtn_add(struct acpi_device *adev)
+static int hbtn_probe(struct platform_device *pdev)
 {
+	struct device *dev = &pdev->dev;
 	struct hbtn_data *data;
 	struct input_dev *input;
 	unsigned int i;
@@ -94,14 +97,14 @@ static int hbtn_add(struct acpi_device *adev)
 	    !board || strcmp(board, "CF19-6"))
 		return -ENODEV;
 
-	data = devm_kzalloc(&adev->dev, sizeof(*data), GFP_KERNEL);
+	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
 	if (!data)
 		return -ENOMEM;
-	input = devm_input_allocate_device(&adev->dev);
+	input = devm_input_allocate_device(dev);
 	if (!input)
 		return -ENOMEM;
 
-	input->dev.parent = &adev->dev;
+	input->dev.parent = dev;
 	input->name = "Panasonic CF-19 Tablet Buttons";
 	input->phys = "panasonic/hbtn0";
 	input->id.bustype = BUS_HOST;
@@ -109,19 +112,23 @@ static int hbtn_add(struct acpi_device *adev)
 	for (i = 0; i < ARRAY_SIZE(hbtn_keymap); i++)
 		input_set_capability(input, EV_KEY, hbtn_keymap[i].keycode);
 	data->input = input;
-	adev->driver_data = data;
+	platform_set_drvdata(pdev, data);
 
 	error = input_register_device(input);
 	if (error)
 		return error;
-	dev_info(&adev->dev, "registered Panasonic CF-19 tablet buttons\n");
+	error = devm_acpi_install_notify_handler(dev, ACPI_DEVICE_NOTIFY,
+						hbtn_notify, data);
+	if (error)
+		return error;
+	dev_info(dev, "registered Panasonic CF-19 tablet buttons\n");
 	return 0;
 }
 
 /* Release stale transitions around suspend, where firmware may lose key-up. */
 static int hbtn_clear_keys(struct device *dev)
 {
-    struct hbtn_data *data = acpi_driver_data(to_acpi_device(dev));
+    struct hbtn_data *data = dev_get_drvdata(dev);
     unsigned int i;
 
     for (i = 0; i < ARRAY_SIZE(hbtn_keymap); i++)
@@ -137,14 +144,15 @@ static const struct acpi_device_id hbtn_ids[] = {
 };
 MODULE_DEVICE_TABLE(acpi, hbtn_ids);
 
-static struct acpi_driver hbtn_driver = {
-	.name = DRIVER_NAME,
-	.class = "hotkey",
-	.ids = hbtn_ids,
-	.ops = { .add = hbtn_add, .notify = hbtn_notify },
-	.drv.pm = pm_sleep_ptr(&hbtn_pm),
+static struct platform_driver hbtn_driver = {
+	.probe = hbtn_probe,
+	.driver = {
+		.name = DRIVER_NAME,
+		.acpi_match_table = hbtn_ids,
+		.pm = pm_sleep_ptr(&hbtn_pm),
+	},
 };
-module_acpi_driver(hbtn_driver);
+module_platform_driver(hbtn_driver);
 
 MODULE_AUTHOR("Heiher <admin@heiher.info> (original driver)");
 MODULE_AUTHOR("Toughbook Fedora Tools contributors (modernization)");
