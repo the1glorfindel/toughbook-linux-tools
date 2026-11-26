@@ -5,11 +5,12 @@ import sys
 import json
 
 from PySide6.QtCore import QProcess, Qt, QTimer
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel, QMainWindow,
     QPushButton, QPlainTextEdit, QStackedWidget, QVBoxLayout, QWidget, QFileDialog)
 
 from . import runtime
+from .integration import APP_ID
 from .screen_gui import ScreenPage
 from .audio_gui import AudioPage
 from .buttons_gui import ButtonsPage
@@ -235,6 +236,9 @@ class MainWindow(QMainWindow):
 
 def run_gui(page='overview'):
     app = QApplication.instance() or QApplication(sys.argv)
+    app.setDesktopFileName(APP_ID)
+    icon = QIcon(str(runtime.resources() / 'data' / f'{APP_ID}.svg'))
+    app.setWindowIcon(icon)
     window = MainWindow(page)
     window.show()
     return app.exec()
