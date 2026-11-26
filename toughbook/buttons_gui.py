@@ -44,10 +44,6 @@ class ButtonsPage(QWidget):
         outer = QVBoxLayout(self)
         scroll = QScrollArea(); scroll.setWidgetResizable(True)
         content = QWidget(); col = QVBoxLayout(content)
-        intro = QLabel('Single press assignments for the four front controls. Brightness controls stay with the existing driver.')
-        intro.setWordWrap(True); col.addWidget(intro)
-        diagram = QLabel('Tablet edge:  [ Keyboard ]   [ ○ Circle ]   [ ↻ Screen ]   [ Key ]')
-        diagram.setWordWrap(True); col.addWidget(diagram)
         self.driver_label = QLabel('Driver status: checking…'); self.driver_label.setWordWrap(True)
         col.addWidget(self.driver_label)
         driver_buttons = QHBoxLayout()
@@ -60,7 +56,7 @@ class ButtonsPage(QWidget):
             package_distro = 'supported distribution'
         self.packages_button = QPushButton(f'Install {distro.family_name(package_distro)} prerequisites…')
         self.identify_button = QPushButton('Identify physical buttons')
-        for b in (self.packages_button, self.install_button, self.load_button, self.remove_button, self.identify_button): driver_buttons.addWidget(b)
+        for b in (self.packages_button, self.install_button, self.load_button, self.remove_button): driver_buttons.addWidget(b)
         maintenance = QWidget()
         maintenance_layout = QVBoxLayout(maintenance)
         maintenance_layout.addLayout(driver_buttons)
@@ -80,8 +76,17 @@ class ButtonsPage(QWidget):
         self.packages_button.clicked.connect(self.install_packages)
         self.identify_button.clicked.connect(self.identify)
 
-        group = QGroupBox('Assignments')
-        form = QFormLayout(group)
+        group = QGroupBox('Front buttons')
+        front = QVBoxLayout(group)
+        self.identify_hint = QLabel('Test the four physical buttons without running their assigned actions.')
+        self.identify_hint.setWordWrap(True)
+        front.addWidget(self.identify_hint)
+        front.addWidget(self.identify_button, alignment=Qt.AlignmentFlag.AlignLeft)
+        self.identify_timer = QTimer(self)
+        self.identify_timer.setSingleShot(True)
+        self.identify_timer.timeout.connect(self.identify)
+        self.button_indicators = {}
+        self.monitor_output = b''
         self.kind = {}; self.value = {}; self.builtin_choice = {}; self.app_choice = {}
         try:
             current = buttons.load_settings()
@@ -116,9 +121,14 @@ class ButtonsPage(QWidget):
             edit.setText(assigned['value'] if assigned['type'] in ('command','shell') else '')
             combo.currentIndexChanged.connect(lambda _i, c=combo, e=edit, b=builtin, a=app: self.configure_editor(c, e, b, a))
             line.addWidget(combo); line.addWidget(builtin, 1); line.addWidget(app, 1); line.addWidget(edit, 1)
-            caption = QLabel(f'{row[0]} ({row[2]})')
-            caption.setToolTip(f'Windows function: {row[1]}')
-            form.addRow(caption, line)
+            card = QGroupBox(row[0])
+            card.setToolTip(f'{row[2]} · {row[1]}')
+            card_layout = QVBoxLayout(card)
+            indicator = QLabel('○  Untested')
+            card_layout.addWidget(indicator)
+            card_layout.addLayout(line)
+            front.addWidget(card)
+            self.button_indicators[row[0]] = indicator
             self.kind[key] = combo; self.value[key] = edit; self.builtin_choice[key] = builtin; self.app_choice[key] = app
             self.configure_editor(combo, edit, builtin, app)
         col.addWidget(group)
@@ -347,24 +357,54 @@ class ButtonsPage(QWidget):
         try:
             self._helper_control('PauseActions')
         except Exception as exc:
+            self.identify_hint.setText('Could not pause button actions. Start the helper under Advanced setup.')
             self.log.emit(f'Cannot pause button actions for identification: {exc}. Start/restart the helper first.')
             return
+        for indicator in self.button_indicators.values():
+            indicator.setText('○  Waiting for press')
+        self.monitor_output = b''
+        self.identify_hint.setText('Press and release each front button. This test ends automatically.')
         self.process = QProcess(self)
         self.operation_kind = 'identify'
         runtime.configure_process(self.process, runtime.command('toughbook-buttons.py', '--monitor'))
         self.process.setProcessChannelMode(QProcess.MergedChannels)
         process = self.process
-        process.readyReadStandardOutput.connect(lambda: self.log.emit(bytes(process.readAllStandardOutput()).decode(errors='replace').rstrip()))
+        process.readyReadStandardOutput.connect(self.read_identification)
         self.process.finished.connect(self.identify_finished)
         process.errorOccurred.connect(lambda error: self.identify_finished(-1, None) if error == QProcess.FailedToStart else None)
-        self.process.start(); self.identify_button.setText('Stop identification')
+        self.identify_timer.start(55000)
+        self.process.start(); self.identify_button.setText('Finish button test')
         self.busy_changed.emit(True)
 
+    def read_identification(self):
+        self.monitor_output += bytes(self.process.readAllStandardOutput())
+        lines = self.monitor_output.split(b'\n')
+        self.monitor_output = lines.pop()
+        for raw in lines:
+            line = raw.decode(errors='replace').strip()
+            name, _, edge = line.rpartition(' ')
+            indicator = self.button_indicators.get(name)
+            if indicator is not None:
+                if edge == 'pressed':
+                    indicator.setText('●  Pressed')
+                elif edge == 'released' and indicator.text() == '●  Pressed':
+                    indicator.setText('✓  Press and release detected')
+            if line:
+                self.log.emit(line)
+
     def identify_finished(self, code, status):
+        self.identify_timer.stop()
+        self.read_identification()
         try:
             self._helper_control('ResumeActions')
         except Exception as exc:
             self.log.emit(f'Could not resume button actions immediately: {exc}. The helper resumes automatically within 60 seconds.')
+            self.identify_hint.setText('Test ended. Button actions resume automatically when the pause expires.')
+        else:
+            self.identify_hint.setText('Test ended. Try the assigned actions using the physical buttons.')
+        for indicator in self.button_indicators.values():
+            if indicator.text() in ('○  Waiting for press', '●  Pressed'):
+                indicator.setText('○  Press and release not detected')
         self.identify_button.setText('Identify physical buttons'); self.busy_changed.emit(False)
         if code: self.log.emit(f'Button identification ended with status {code}.')
         self.process.deleteLater()
