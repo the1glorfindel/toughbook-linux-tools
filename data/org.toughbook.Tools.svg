@@ -1,23 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="case" x2="0%" y2="100%" gradientUnits="objectBoundingBox">
-      <stop stop-color="#c4d0d8"/>
-      <stop offset="1" stop-color="#7f929e"/>
-    </linearGradient>
-    <linearGradient id="screen" x2="100%" y2="100%">
-      <stop stop-color="#166479"/>
-      <stop offset="1" stop-color="#123449"/>
-    </linearGradient>
-  </defs>
-  <path d="M17 46h30v10l-4 5H21l-4-5zm6 7v2h18v-2z" fill="#22333f" fill-rule="evenodd"/>
-  <path d="M10 5h44l7 7v34l-7 7H10l-7-7V12z" fill="#182732"/>
-  <path d="M12 8h40l6 6v30l-6 6H12l-6-6V14z" fill="url(#case)"/>
-  <path d="M10 5h9v5h-7l-4 4v6H3v-8zm44 0h-9v5h7l4 4v6h5v-8zM3 38h5v6l4 4h7v5h-9l-7-7zm58 0h-5v6l-4 4h-7v5h9l7-7z" fill="#263946"/>
-  <path d="M15 13h34l3 3v23l-3 3H15l-3-3V16z" fill="#182732"/>
-  <path d="M16 17h32v21H16z" fill="url(#screen)"/>
-  <path d="M19 20h26" stroke="#50bac4" stroke-opacity=".55" stroke-width="1.5"/>
-  <circle cx="32" cy="28" r="4.5" fill="none" stroke="#8fe6df" stroke-width="1.5"/>
-  <path d="M32 21v4m0 6v4m-7-7h4m6 0h4" stroke="#8fe6df" stroke-width="1.5"/>
-  <path d="M21 45h3m5 0h3m5 0h3m5 0h3" stroke="#243845" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="15.5" cy="45" r="1.5" fill="#ffe196"/>
+  <path d="M19 44h26v10l-5 5H24l-5-5zm5 7v2h16v-2z"
+        fill="#334155" fill-rule="evenodd"/>
+  <path d="M11 6h42l7 7v30l-7 7H11l-7-7V13z" fill="#334155"/>
+  <path d="M13 12h38l4 4v22l-4 4H13l-4-4V16z" fill="#0f172a"/>
+  <path d="M15 15h34l3 3v18l-3 3H15l-3-3V18z" fill="#99f6e4"/>
+  <path d="M25 27h14m-7-7v14" stroke="#115e59" stroke-width="2"
+        stroke-linecap="round"/>
+  <circle cx="32" cy="27" r="3" fill="#99f6e4" stroke="#115e59" stroke-width="2"/>
+  <path d="M21 46h2m6 0h2m6 0h2m6 0h2" stroke="#cbd5e1"
+        stroke-width="2" stroke-linecap="round"/>
 </svg>
