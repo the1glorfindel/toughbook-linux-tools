@@ -20,6 +20,15 @@ back in, playback after suspend and resume, and headphone switching. The app
 reported a successful restore, and live status confirmed the repair record was
 cleared.
 
+### Fedora front buttons on kernel 7.3.5 (2026-11-26)
+
+The driver was built and loaded on `7.3.5-200.fc44.x86_64` after migrating
+to the platform driver API. The tester confirmed all four buttons identified
+correctly and that Keyboard, Circle, and Key performed their assigned actions.
+Rotation worked on retest after switching Plasma 6 KScreen commands to native
+Wayland. The helper reported no error. Repeating button checks after login and
+suspend remains pending.
+
 ### Fedora 44 KDE Wayland check on the reference CF-19 (2026-11-20)
 
 On kernel `7.2.15-200.fc44.x86_64`, source revision `c684cd1`, the offscreen
